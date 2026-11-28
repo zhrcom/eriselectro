@@ -52,7 +52,6 @@ label{font-weight:700;font-size:14px;display:block}input[type=range]{width:100%;
 .gal img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}.gal figure:hover img{transform:scale(1.05)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;color:#fff;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:14px}
 .gal figure.h{display:none}
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}#lb.on{display:flex}#lb img{max-width:100%;max-height:92vh;border-radius:10px}
 .ba{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);user-select:none}.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bf{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
 .bh{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#ffc21a;pointer-events:none}.bh:after{content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#ffc21a;color:#0b1b33;display:grid;place-items:center;font-weight:800}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}.tg{position:absolute;top:14px;background:rgba(0,0,0,.65);color:#fff;padding:4px 14px;border-radius:999px;font-weight:700;font-size:13px}.tg.a{left:14px}.tg.b{right:14px}
@@ -67,12 +66,79 @@ details{background:var(--bg);border:1px solid var(--line);border-radius:14px;pad
 .f{display:grid;gap:14px}.f input,.f select,.f textarea{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit}.f textarea{min-height:110px}
 .ct{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}@media(max-width:800px){.ct{grid-template-columns:1fr}}
 .ct a{color:var(--ink)}.ct p{margin:8px 0;font-size:18px}
-#ok{display:none;background:#d6f5e0;color:#0a5d2b;padding:14px;border-radius:12px;font-weight:700}
+.f .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label input,.f label select,.f label textarea{display:block;margin-top:5px;font-weight:400}
+.f .form-help{color:var(--mut);font-size:13px}
+.f .form-result{padding:12px 14px;border-radius:12px;background:#d6f5e0;color:#0a5d2b;font-size:14px}
+.f .form-result a{color:inherit;font-weight:700}
+@media(max-width:480px){.f .form-row{grid-template-columns:1fr}}
 footer{background:#0b1b33;color:#aab4c6;text-align:center;padding:30px 20px;font-size:14px}footer a{color:var(--acc)}
 .fab{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:10px;z-index:60}[dir=rtl] .fab{right:auto;left:18px}
 .fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .fab .wa{background:#25d366}.fab .ph{background:var(--acc)}
 .rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
+.hero{min-height:clamp(640px,83svh,800px);isolation:isolate}
+.hero>img{inset-inline-start:23%;width:77%;object-position:67% center;opacity:1}
+.hero:after{z-index:0;background:linear-gradient(90deg,#0b1b33 15%,rgba(11,27,51,.99) 27%,rgba(11,27,51,.85) 42%,rgba(11,27,51,.14) 71%,rgba(11,27,51,.18))}
+.hero>.w{width:100%;padding-block:82px 105px}
+.hero .tag{background:none;border:1px solid rgba(255,194,26,.52);letter-spacing:.04em}
+.hero h1{max-width:700px;line-height:.96;text-wrap:balance}
+.hero h1 strong{display:block;color:var(--acc);font-weight:inherit}
+.hero .b{align-items:center}
+.hero .b .o{border-color:rgba(255,255,255,.55)}
+.hero .explore{display:inline-flex;align-items:center;gap:12px;margin-top:26px;color:#fff;font-weight:700;text-decoration:none;font-size:14px}
+.hero .explore span[aria-hidden]{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.5);border-radius:50%;color:var(--acc);font-size:18px}
+.hero .explore:hover span[aria-hidden]{background:var(--acc);color:#0b1b33;border-color:var(--acc)}
+.compare{padding-block:64px 72px}
+.compare-panel{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:center;gap:clamp(24px,4vw,54px);padding:clamp(22px,4vw,48px);background:#0b1b33;color:#fff;border-radius:28px;box-shadow:var(--sh)}
+.compare-panel h2{font-size:clamp(36px,5vw,58px);text-wrap:balance}
+.compare-panel .sub{color:#c4cfdf;margin-bottom:24px}
+.compare-panel .chips{margin-bottom:0}
+.compare-panel .chips button{background:#192d49;border-color:#405470;color:#fff}
+.compare-panel .chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0b1b33}
+.compare-project{margin-bottom:18px}
+.compare-project select{display:block;margin-top:6px;max-width:100%;padding:8px 12px;border:1px solid #405470;border-radius:10px;background:#192d49;color:#fff;font:inherit}
+.compare-note{margin-top:12px;color:#c4cfdf;font-size:12px}
+.compare-photos{min-width:0;direction:ltr}
+.ba{border:1px solid rgba(255,255,255,.2)}
+.ba:focus-within{outline:3px solid var(--acc);outline-offset:4px}
+.bh{left:clamp(23px,var(--comparison,50%),calc(100% - 23px));transform:translateX(-50%)}
+.ba[data-edge=true] .bh{background:transparent}
+.ba input{touch-action:pan-y}
+.ba .tg{pointer-events:none}
+.ba .tg[hidden]{display:none}
+.quote-whatsapp{display:block;width:fit-content;margin:14px auto 0;color:inherit;font-size:14px;font-weight:700;text-underline-offset:4px}
+.gal figure{cursor:auto}
+.gal button{display:block;width:100%;height:100%;padding:0;border:0;background:none;text-align:start;cursor:zoom-in}
+.gal button:focus-visible{outline:3px solid var(--acc);outline-offset:-4px}
+.gal figcaption{pointer-events:none}
+#lb{position:fixed;inset:0;margin:auto;width:min(960px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);height:fit-content;padding:clamp(14px,3vw,26px);background:#0b1b33;color:#fff;border:1px solid #405470;border-radius:24px}
+#lb[open]{display:grid;gap:14px}
+#lb::backdrop{background:rgba(5,12,24,.83);backdrop-filter:blur(6px)}
+#lb img{width:100%;height:min(64dvh,580px);object-fit:contain;background:#060d19}
+.gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gallery-toolbar h2{font-size:clamp(20px,4vw,30px);margin:0}
+.gallery-button{display:grid;place-items:center;flex:none;min-width:44px;min-height:44px;border:1px solid #405470;border-radius:50%;background:#192d49;color:#fff;font-size:24px;cursor:pointer}
+.gallery-button:disabled{opacity:.42;cursor:default}
+.gallery-counter{color:#c4cfdf;font-variant-numeric:tabular-nums}
+@media(max-width:800px){
+ .hero{min-height:620px}
+ .hero>img{inset-inline-start:0;width:100%;object-position:72% center}
+ .hero:after{background:linear-gradient(90deg,rgba(11,27,51,.97),rgba(11,27,51,.76) 48%,rgba(11,27,51,.44)),linear-gradient(0deg,#0b1b33,transparent 55%)}
+ .compare-panel{grid-template-columns:1fr;gap:23px}
+ .compare{padding-block:42px 54px}
+}
+@media(max-width:460px){
+ .hero h1{font-size:clamp(37px,10vw,46px)}
+ .hero .btn{padding:11px 16px;font-size:14px}
+ .compare-photos .ba{aspect-ratio:4/3}
+ .fab a{width:46px;height:46px;font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .rv{opacity:1;transform:none;transition:none}
+ .btn,.card,.card i,.gal img{transition:none}
+}
 </style>
 </head>
 <body>
@@ -82,15 +148,27 @@ footer{background:#0b1b33;color:#aab4c6;text-align:center;padding:30px 20px;font
 <span class="lang"><button data-l="es">ES</button> <button data-l="en">EN</button> <button data-l="ar">AR</button></span></nav>
 </div></header>
 
-<div class="hero" id="top"><img src="img/hero.jpg" alt="Electricista ERIS instalando un interruptor">
-<div class="w"><span class="tag" data-t="tag"></span><h1 data-t="h1"></h1><p data-t="hp"></p>
-<div class="b"><a class="btn" href="#presupuesto" data-t="cta1"></a><a class="btn o" href="tel:+34655295912">📞 655 295 912</a></div></div></div>
+<div class="hero" id="top"><img src="img/hero.jpg" alt="" fetchpriority="high">
+<div class="w"><span class="tag" data-t="tag"></span><h1><span data-t="heroFirst"></span> <strong data-t="heroSecond"></strong></h1><p data-t="hp"></p>
+<div class="b"><a class="btn" href="#presupuesto" data-t="cta1"></a><a class="btn o" href="tel:+34655295912">📞 <bdi>655 295 912</bdi></a></div>
+<a class="explore" href="#comparar"><span aria-hidden="true">↓</span><span data-t="explore"></span></a></div></div>
 
 <div class="w"><div class="stats rv">
 <div><b>24/7</b><span data-t="s1"></span></div><div><b>100%</b><span data-t="s2"></span></div><div><b>0€</b><span data-t="s3"></span></div><div><b>✔</b><span data-t="s4"></span></div></div></div>
 
-<section><div class="w"><h2 data-t="adt"></h2><p class="sub" data-t="ads"></p>
-<div class="ba rv"><img src="img/despues.jpg" alt="Después"><div class="bf" id="bf"><img src="img/antes.jpg" alt="Antes"></div><span class="tg a" data-t="ada"></span><span class="tg b" data-t="adb"></span><i class="bh" id="bh"></i><input type="range" min="0" max="100" value="50" id="ba" aria-label="antes / después"></div></div></section>
+<section class="compare" id="comparar"><div class="w"><div class="compare-panel">
+<div><h2 id="compare-heading" data-t="adt"></h2><p class="sub" id="compare-description" data-t="ads"></p>
+<label class="compare-project"><span data-t="compareProject"></span><select id="compare-project">
+<option value="electrical" data-t="compareElectrical"></option>
+<option value="bathroom" data-t="compareBathroom"></option>
+</select></label>
+<div class="chips" id="compare-views">
+<button type="button" data-view="100" aria-pressed="false" data-t="ada"></button>
+<button type="button" data-view="50" aria-pressed="true" data-t="compare"></button>
+<button type="button" data-view="0" aria-pressed="false" data-t="adb"></button>
+</div><p class="compare-note" id="compare-note" data-t="compareNote" hidden></p></div>
+<div class="compare-photos"><div class="ba"><img id="compare-after" src="img/despues.jpg" alt=""><div class="bf" id="bf"><img id="compare-before" src="img/antes.jpg" alt=""></div><span class="tg a" data-t="ada" aria-hidden="true"></span><span class="tg b" data-t="adb" aria-hidden="true"></span><i class="bh" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" id="ba" aria-labelledby="compare-heading" aria-describedby="compare-description"></div></div>
+</div></div></section>
 
 <section id="servicios"><div class="w"><h2 data-t="st"></h2><p class="sub" data-t="ss"></p>
 <div class="grid rv">
@@ -107,7 +185,8 @@ footer{background:#0b1b33;color:#aab4c6;text-align:center;padding:30px 20px;font
 <label data-t="e1"></label><div class="chips" id="types"></div>
 <label><span data-t="e2"></span>: <b id="qv"></b> <span id="qu"></span></label><input type="range" id="qty">
 <label class="chk"><input type="checkbox" id="urg"> <span data-t="e3"></span></label></div>
-<div class="box res"><small data-t="e4"></small><b id="price">—</b><small data-t="e5"></small><a href="#contacto" class="btn" id="useq" data-t="e6"></a></div></div></div></section>
+<div class="box res"><small data-t="e4"></small><b id="price" aria-live="polite">—</b><small data-t="e5"></small><a href="#contacto" class="btn" id="useq" data-t="e6"></a>
+<a id="quote-whatsapp" class="quote-whatsapp" href="https://wa.me/34655295912" target="_blank" rel="noopener" data-t="quoteWhatsapp"></a></div></div></div></section>
 
 <section id="proyectos"><div class="w"><h2 data-t="pt"></h2><p class="sub" data-t="ps"></p>
 <div class="vid rv"><video controls muted playsinline preload="metadata" poster="img/poster.jpg"><source src="eris.mp4" type="video/mp4"></video></div>
@@ -130,14 +209,35 @@ footer{background:#0b1b33;color:#aab4c6;text-align:center;padding:30px 20px;font
 <div><h2 data-t="ct"></h2><p class="sub" data-t="cs"></p>
 <p>📞 <a href="tel:+34655295912">655 295 912</a></p><p>✉️ <a href="mailto:lahbiberis@gmail.com">lahbiberis@gmail.com</a></p>
 <p>💬 <a href="https://wa.me/34655295912" target="_blank">WhatsApp</a></p></div>
-<form class="box f" id="form"><input name="name" required data-p="fn"><input name="phone" type="tel" required data-p="fp">
-<select name="service" id="svc"></select><textarea name="message" id="msg" data-p="fm"></textarea>
+<form class="box f" id="form">
+<div class="form-row">
+<label><span data-t="fn"></span><input name="name" autocomplete="name" maxlength="100" required></label>
+<label><span data-t="fp"></span><input name="phone" type="tel" autocomplete="tel" maxlength="32" required></label>
+</div>
+<div class="form-row">
+<label><span data-t="e1"></span><select name="service" id="svc"></select></label>
+<label><span data-t="workLocation"></span><input name="location" autocomplete="address-level2" maxlength="100" required></label>
+</div>
+<label><span data-t="workTime"></span><select name="timing">
+<option value="" data-t="workTimeNone"></option>
+<option value="workTimeSoon" data-t="workTimeSoon"></option>
+<option value="workTimeMonth" data-t="workTimeMonth"></option>
+<option value="workTimeFlexible" data-t="workTimeFlexible"></option>
+</select></label>
+<label><span data-t="fm"></span><textarea name="message" id="msg" maxlength="800" aria-describedby="form-help"></textarea></label>
+<p class="form-help" id="form-help" data-t="workPhotos"></p>
 <input name="website" tabindex="-1" autocomplete="off" style="display:none">
-<button class="btn" data-t="send"></button><div id="ok" data-t="ok"></div></form></div></div></section>
+<button type="submit" class="btn" data-t="workContinue"></button>
+<div class="form-result" id="form-result" hidden><span role="status" data-t="workReady"></span> <a id="form-whatsapp" href="https://wa.me/34655295912" target="_blank" rel="noopener" data-t="workOpen"></a></div>
+</form></div></div></section>
 
-<footer>© <span id="y"></span> ERIS ELECTRO REFORMAS · <span data-t="ft"></span> <a href="https://ai.free365.space" target="_blank">Digital creator</a></footer>
+<footer>© <span id="y"></span> ERIS ELECTRO REFORMAS · <span data-t="ft"></span> <a href="https://zhrcom.com" target="_blank">zhrcom.com</a></footer>
 <div class="fab"><a class="wa" href="https://wa.me/34655295912" target="_blank">💬</a><a class="ph" href="tel:+34655295912">📞</a></div>
-<div id="lb"><img alt=""></div>
+<dialog id="lb" aria-labelledby="gallery-title">
+<div class="gallery-toolbar"><h2 id="gallery-title"></h2><button class="gallery-button" type="button" id="gallery-close" data-label="close" autofocus>×</button></div>
+<img alt="">
+<div class="gallery-toolbar"><button class="gallery-button" type="button" id="gallery-prev" data-label="previous"><span aria-hidden="true">‹</span></button><span class="gallery-counter" id="gallery-counter" aria-live="polite"></span><button class="gallery-button" type="button" id="gallery-next" data-label="next"><span aria-hidden="true">›</span></button></div>
+</dialog>
 
 <script>
 /* ====== CONFIG: pega aquí tu URL de Google Apps Script (ver Code.gs) ====== */
@@ -154,41 +254,157 @@ const SV={
 const T={es:{n1:"Servicios",n2:"Presupuesto",n3:"Proyectos",n4:"FAQ",n5:"Contacto",tag:"⚡ Electricistas y reformas profesionales",h1:"Electricidad segura. Reformas bien hechas.",hp:"Instalaciones, boletines, averías urgentes, baños y cocinas llave en mano. Presupuesto sin compromiso.",cta1:"Calcular presupuesto",s1:"Atención de urgencias",s2:"Trabajo garantizado",s3:"Presupuesto gratis",s4:"Boletines oficiales",st:"Nuestros servicios",ss:"Todo lo que necesita tu casa o negocio, con un solo equipo de confianza.",a1:"Instalaciones eléctricas",a1d:"Obra nueva y reformas completas, cuadros y cableado según normativa.",a2:"Averías urgentes",a2d:"Cortocircuitos, disparos y fallos: diagnóstico y reparación rápida.",a3:"Boletines eléctricos",a3d:"Emisión de boletines y certificados para alta de luz.",a4:"Reformas de baños",a4d:"Fontanería, platos de ducha y alicatado al completo.",a5:"Reformas de cocinas",a5d:"Electricidad, encimeras, campanas y electrodomésticos.",a6:"Iluminación y exteriores",a6d:"LED, terrazas, barbacoas, piscinas y depuradoras.",et:"Calcula tu presupuesto",es:"Estimación orientativa en 10 segundos. El precio final se confirma tras visita.",e1:"¿Qué necesitas?",e2:"Cantidad",e3:"Es urgente (+25%)",e4:"Precio estimado",e5:"*Orientativo, IVA no incluido",e6:"Solicitar este presupuesto",pt:"Nuestros proyectos",ps:"Trabajos reales, acabados cuidados.",f0:"Todos",f1:"Electricidad",f2:"Reformas",f3:"Exteriores",wt:"Cómo trabajamos",w1:"Nos contactas",w1d:"Por WhatsApp, teléfono o formulario.",w2:"Visita y presupuesto",w2d:"Valoramos y te damos precio cerrado.",w3:"Ejecución",w3d:"Trabajo limpio, seguro y en plazo.",w4:"Garantía",w4d:"Entrega, certificado y soporte posterior.",qt:"Preguntas frecuentes",q1:"¿El presupuesto tiene coste?",q1a:"No. Es gratuito y sin compromiso.",q2:"¿Emitís boletines eléctricos?",q2a:"Sí, emitimos boletines y certificados oficiales.",q3:"¿Atendéis urgencias?",q3a:"Sí, llámanos o escribe por WhatsApp.",q4:"¿Hacéis reformas completas?",q4a:"Sí: electricidad, fontanería, alicatado y acabados.",ct:"Hablemos de tu proyecto",cs:"Cuéntanos qué necesitas y te respondemos hoy.",fn:"Nombre",fp:"Teléfono",fm:"Mensaje",send:"Enviar solicitud",ok:"✅ ¡Recibido! Te contactamos pronto.",ft:"Creado por",pick:"Elige un servicio",from:"Desde",g1:"Cuadro eléctrico nuevo",g2:"Renovación de cuadro",g3:"Cocina reformada",g4:"Baño con alicatado",g5:"Iluminación LED en terraza",g6:"Zona de barbacoa",g7:"Depuradora de piscina",g8:"Revisión urgente nocturna",g9:"Baño reformado",g10:"Terraza con iluminación LED",g11:"Boletín y certificación",adt:"Antes y después",ads:"Desliza para ver la diferencia: de un cuadro antiguo y peligroso a una instalación segura y certificada.",ada:"Antes",adb:"Después",abt:"Un equipo cercano y de confianza",abp:"Furgoneta equipada y material de calidad para resolver a la primera.",ab1:"Presupuesto cerrado y sin sorpresas",ab2:"Instaladores con experiencia y certificados",ab3:"Limpieza y garantía en cada trabajo"},
 en:{n1:"Services",n2:"Quote",n3:"Projects",n4:"FAQ",n5:"Contact",tag:"⚡ Professional electricians & renovations",h1:"Safe electricity. Well-done renovations.",hp:"Installations, certificates, emergency repairs, turnkey bathrooms and kitchens. Free no-obligation quote.",cta1:"Get a quote",s1:"Emergency service",s2:"Guaranteed work",s3:"Free quote",s4:"Official certificates",st:"Our services",ss:"Everything your home or business needs from one trusted team.",a1:"Electrical installations",a1d:"New builds and full rewiring, panels and cabling to code.",a2:"Emergency repairs",a2d:"Short circuits, tripping and faults: fast diagnosis and repair.",a3:"Electrical certificates",a3d:"Official certificates for power connection.",a4:"Bathroom renovations",a4d:"Plumbing, shower trays and full tiling.",a5:"Kitchen renovations",a5d:"Wiring, worktops, hoods and appliances.",a6:"Lighting & outdoors",a6d:"LED, terraces, barbecues, pools and filtration.",et:"Estimate your quote",es:"Rough estimate in 10 seconds. Final price confirmed after a visit.",e1:"What do you need?",e2:"Quantity",e3:"Urgent (+25%)",e4:"Estimated price",e5:"*Indicative, VAT not included",e6:"Request this quote",pt:"Our projects",ps:"Real jobs, careful finishes.",f0:"All",f1:"Electrical",f2:"Renovations",f3:"Outdoors",wt:"How we work",w1:"You contact us",w1d:"WhatsApp, phone or form.",w2:"Visit & quote",w2d:"We assess and give a fixed price.",w3:"Execution",w3d:"Clean, safe, on-time work.",w4:"Warranty",w4d:"Handover, certificate and support.",qt:"FAQ",q1:"Is the quote free?",q1a:"Yes, free and with no obligation.",q2:"Do you issue certificates?",q2a:"Yes, official electrical certificates.",q3:"Do you handle emergencies?",q3a:"Yes, call or message us on WhatsApp.",q4:"Full renovations?",q4a:"Yes: electrical, plumbing, tiling and finishes.",ct:"Let's talk about your project",cs:"Tell us what you need and we reply today.",fn:"Name",fp:"Phone",fm:"Message",send:"Send request",ok:"✅ Received! We'll contact you soon.",ft:"Created by",pick:"Choose a service",from:"From",g1:"New electrical panel",g2:"Panel rewiring",g3:"Renovated kitchen",g4:"Tiled bathroom",g5:"LED terrace lighting",g6:"Barbecue area",g7:"Pool filtration",g8:"Urgent night inspection",g9:"Renovated bathroom",g10:"Terrace with LED lighting",g11:"Certificate & testing",adt:"Before & after",ads:"Slide to see the difference: from an old, unsafe panel to a safe, certified installation.",ada:"Before",adb:"After",abt:"A close, trustworthy team",abp:"Fully equipped van and quality materials to get it right first time.",ab1:"Fixed quotes, no surprises",ab2:"Experienced, certified installers",ab3:"Clean work and warranty on every job"},
 ar:{n1:"الخدمات",n2:"عرض سعر",n3:"المشاريع",n4:"أسئلة",n5:"اتصل بنا",tag:"⚡ كهربائيون وتجديدات احترافية",h1:"كهرباء آمنة. تجديدات متقنة.",hp:"تركيبات، شهادات، إصلاح الأعطال الطارئة، حمامات ومطابخ كاملة. عرض سعر مجاني.",cta1:"احسب السعر",s1:"خدمة الطوارئ",s2:"عمل مضمون",s3:"عرض سعر مجاني",s4:"شهادات رسمية",st:"خدماتنا",ss:"كل ما يحتاجه منزلك أو مشروعك مع فريق واحد موثوق.",a1:"التركيبات الكهربائية",a1d:"بناء جديد وإعادة تمديد كاملة وفق المعايير.",a2:"أعطال طارئة",a2d:"ماس كهربائي وانقطاعات: تشخيص وإصلاح سريع.",a3:"الشهادات الكهربائية",a3d:"إصدار الشهادات الرسمية لتوصيل الكهرباء.",a4:"تجديد الحمامات",a4d:"سباكة وأحواض دش وتبليط كامل.",a5:"تجديد المطابخ",a5d:"كهرباء وأسطح ومداخن وأجهزة.",a6:"إنارة وأماكن خارجية",a6d:"LED وتراسات وشوايات ومسابح.",et:"احسب عرض السعر",es:"تقدير تقريبي في 10 ثوانٍ. السعر النهائي بعد المعاينة.",e1:"ماذا تحتاج؟",e2:"الكمية",e3:"مستعجل (+25%)",e4:"السعر التقديري",e5:"*تقريبي، بدون الضريبة",e6:"اطلب هذا العرض",pt:"مشاريعنا",ps:"أعمال حقيقية بإتقان.",f0:"الكل",f1:"كهرباء",f2:"تجديدات",f3:"خارجي",wt:"كيف نعمل",w1:"تتواصل معنا",w1d:"واتساب أو هاتف أو نموذج.",w2:"معاينة وعرض",w2d:"نقيّم ونعطيك سعراً ثابتاً.",w3:"التنفيذ",w3d:"عمل نظيف وآمن وفي الوقت.",w4:"الضمان",w4d:"تسليم وشهادة ودعم لاحق.",qt:"أسئلة شائعة",q1:"هل عرض السعر مجاني؟",q1a:"نعم، مجاني وبدون التزام.",q2:"هل تصدرون الشهادات؟",q2a:"نعم، شهادات كهربائية رسمية.",q3:"هل تعالجون الطوارئ؟",q3a:"نعم، اتصل أو راسلنا على واتساب.",q4:"تجديدات كاملة؟",q4a:"نعم: كهرباء وسباكة وتبليط وتشطيبات.",ct:"لنتحدث عن مشروعك",cs:"أخبرنا بما تحتاجه ونرد اليوم.",fn:"الاسم",fp:"الهاتف",fm:"الرسالة",send:"إرسال الطلب",ok:"✅ تم الاستلام! سنتصل بك قريباً.",ft:"من إنشاء",pick:"اختر خدمة",from:"ابتداءً من",g1:"لوحة كهربائية جديدة",g2:"إعادة تمديد اللوحة",g3:"مطبخ مجدد",g4:"حمام مبلط",g5:"إنارة LED للتراس",g6:"منطقة الشواء",g7:"نظام تصفية المسبح",g8:"فحص طارئ ليلي",g9:"حمام مجدد",g10:"تراس بإنارة LED",g11:"شهادة واختبار",adt:"قبل وبعد",ads:"حرّك الشريط لترى الفرق: من لوحة قديمة وخطرة إلى تركيب آمن ومعتمد.",ada:"قبل",adb:"بعد",abt:"فريق قريب وموثوق",abp:"شاحنة مجهزة ومواد عالية الجودة لإنجاز العمل من أول مرة.",ab1:"أسعار ثابتة بلا مفاجآت",ab2:"فنيون ذوو خبرة ومعتمدون",ab3:"نظافة وضمان في كل عمل"}};
+const extraText={
+ es:{heroFirst:"Electricidad segura.",heroSecond:"Reformas bien hechas.",explore:"Ver el antes y después",compare:"Comparar",openPhoto:"Ampliar foto",close:"Cerrar galería",previous:"Foto anterior",next:"Foto siguiente",quoteWhatsapp:"Consultar por WhatsApp ↗",quoteIntro:"Hola, me gustaría confirmar este presupuesto orientativo:"},
+ en:{heroFirst:"Safe electricity.",heroSecond:"Renovations done right.",explore:"See the before and after",compare:"Compare",openPhoto:"Enlarge photo",close:"Close gallery",previous:"Previous photo",next:"Next photo",quoteWhatsapp:"Ask on WhatsApp ↗",quoteIntro:"Hi, I'd like to confirm this preliminary estimate:"},
+ ar:{heroFirst:"كهرباء آمنة.",heroSecond:"تجديدات متقنة.",explore:"شاهد الفرق قبل وبعد",compare:"مقارنة",openPhoto:"تكبير الصورة",close:"إغلاق المعرض",previous:"الصورة السابقة",next:"الصورة التالية",quoteWhatsapp:"استفسر عبر واتساب ↗",quoteIntro:"مرحباً، أود تأكيد هذا السعر التقديري:"}
+};
 const names={inst:"a1",bol:"a3",ave:"a2",ban:"a4",coc:"a5",led:"a6"};
+const compareText={
+ es:{compareProject:"Proyecto",compareElectrical:"Cuadro eléctrico",compareBathroom:"Baño",compareBathroomDescription:"Desliza para ver cómo cambian la ducha, el suelo y el lavabo.",compareNote:"Ejemplo ilustrativo con imágenes generadas por IA."},
+ en:{compareProject:"Project",compareElectrical:"Electrical panel",compareBathroom:"Bathroom",compareBathroomDescription:"Slide to see the changes to the shower, floor and vanity.",compareNote:"Illustrative example with AI-generated images."},
+ ar:{compareProject:"المشروع",compareElectrical:"لوحة كهربائية",compareBathroom:"حمّام",compareBathroomDescription:"حرّك الشريط لترى التغييرات في الدش والأرضية والمغسلة.",compareNote:"مثال توضيحي بصور مولّدة بالذكاء الاصطناعي."}
+};
+const workText={
+ es:{workLocation:"Localidad o código postal",workTime:"¿Cuándo quieres empezar?",workTimeNone:"Elige un plazo (opcional)",workTimeSoon:"Lo antes posible",workTimeMonth:"En el próximo mes",workTimeFlexible:"Tengo flexibilidad",workPhotos:"Puedes adjuntar fotos del lugar al abrir WhatsApp.",workContinue:"Continuar en WhatsApp",workIntro:"Hola, quisiera solicitar un presupuesto.",workReady:"Revisa y envía tu solicitud en WhatsApp.",workOpen:"Abrir WhatsApp"},
+ en:{workLocation:"Town or postcode",workTime:"When would you like to start?",workTimeNone:"Choose a timeframe (optional)",workTimeSoon:"As soon as possible",workTimeMonth:"Within the next month",workTimeFlexible:"My dates are flexible",workPhotos:"You can attach photos of the site in WhatsApp.",workContinue:"Continue in WhatsApp",workIntro:"Hi, I'd like to request a quote.",workReady:"Review and send your request in WhatsApp.",workOpen:"Open WhatsApp"},
+ ar:{workLocation:"المدينة أو الرمز البريدي",workTime:"متى تريد بدء العمل؟",workTimeNone:"اختر موعداً تقريبياً (اختياري)",workTimeSoon:"في أقرب وقت ممكن",workTimeMonth:"خلال الشهر المقبل",workTimeFlexible:"الموعد مرن",workPhotos:"يمكنك إرفاق صور المكان عند فتح واتساب.",workContinue:"المتابعة عبر واتساب",workIntro:"مرحباً، أود طلب عرض سعر.",workReady:"راجع طلبك وأرسله عبر واتساب.",workOpen:"فتح واتساب"}
+};
 const G=[["p1","e","g1"],["p6","e","g2"],["p2","r","g3"],["p7","r","g4"],["p3","x","g5"],["p5","x","g6"],["p4","x","g7"],["urg","e","g8"],["bano","r","g9"],["terraza","x","g10"],["bol","e","g11"]];
 let L="es",cur="inst";
-const $=s=>document.querySelector(s),t=k=>T[L][k]||k;
+const $=s=>document.querySelector(s),t=k=>workText[L][k]||compareText[L][k]||extraText[L][k]||T[L][k]||k;
+const comparison=$("#ba");
+const comparisonButtons=[...document.querySelectorAll("#compare-views button")];
+const comparisonProject=$("#compare-project");
+const gallery=$("#lb");
+let galleryItems=[], galleryIndex=0;
 function lang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
+ $("#form-result").hidden=true;
+ document.querySelectorAll("[data-label]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.label)));
  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l==l));
  $("#types").innerHTML=Object.keys(SV).map(k=>`<button data-k="${k}" class="${k==cur?"on":""}">${SV[k].ic} ${t(names[k])}</button>`).join("");
- $("#svc").innerHTML=`<option value="">${t("pick")}</option>`+Object.keys(SV).map(k=>`<option value="${t(names[k])}">${t(names[k])}</option>`).join("");
- $("#gal").innerHTML=G.map(g=>`<figure data-c="${g[1]}"><img src="img/${g[0]}.jpg" alt="${t(g[2])}"><figcaption>${t(g[2])}</figcaption></figure>`).join("");
- filt(document.querySelector("#flt .on").dataset.f);calc();localStorage.setItem("lang",l)}
+ const service=$("#svc");
+ const selectedService=service.value;
+ service.innerHTML=`<option value="">${t("pick")}</option>`+Object.keys(SV).map(k=>`<option value="${k}">${t(names[k])}</option>`).join("");
+ service.value=selectedService;
+ $("#gal").innerHTML=G.map(([photo,category,title])=>`<figure data-c="${category}"><button type="button" aria-label="${t("openPhoto")}: ${t(title)}"><img src="img/${photo}.jpg" loading="lazy" alt=""></button><figcaption>${t(title)}</figcaption></figure>`).join("");
+ filt($("#flt .on").dataset.f);calc();updateComparisonProject();
+ try{localStorage.setItem("lang",l)}catch(_){}
+}
 function calc(){const s=SV[cur],q=$("#qty");q.min=s.min;q.max=s.max;q.step=s.step;q.disabled=s.min==s.max;
  if(+q.value<s.min||+q.value>s.max)q.value=s.min;
  $("#qv").textContent=q.value;$("#qu").textContent=s.u;
  let p=s.base+(s.perUnit?s.perUnit*(q.value-1):s.unit*q.value);if($("#urg").checked)p*=1.25;
- const f=n=>Math.round(n/10)*10;$("#price").textContent=`${f(p*.9)} – ${f(p*1.15)} €`}
+ const f=n=>Math.round(n/10)*10;$("#price").textContent=`${f(p*.9)} – ${f(p*1.15)} €`;
+ $("#quote-whatsapp").href=`https://wa.me/${WA}?text=${encodeURIComponent(t("quoteIntro")+"\n"+quoteDetails())}`;
+}
+function quoteDetails(){
+ const quantity=$("#qty").disabled?"":` · ${$("#qty").value} ${SV[cur].u}`;
+ const urgency=$("#urg").checked?` (${t("e3")})`:"";
+ return `${t(names[cur])}${quantity} · ${$("#price").textContent}${urgency}`;
+}
 function filt(f){document.querySelectorAll("#gal figure").forEach(e=>e.classList.toggle("h",f!="all"&&e.dataset.c!=f))}
 $("#types").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;document.querySelectorAll("#types button").forEach(x=>x.classList.toggle("on",x==b));calc()};
 $("#qty").oninput=calc;$("#urg").onchange=calc;
-$("#ba").oninput=e=>{const v=e.target.value;$("#bf").style.clipPath=`inset(0 ${100-v}% 0 0)`;$("#bh").style.left=v+"%"};
+function updateComparison(){
+ const value=comparison.valueAsNumber;
+ const frame=comparison.parentElement;
+ frame.style.setProperty("--comparison",value+"%");
+ frame.dataset.edge=String(value===0||value===100);
+ $("#bf").style.clipPath=`inset(0 ${100-value}% 0 0)`;
+ frame.querySelector(".tg.a").hidden=value<18;
+ frame.querySelector(".tg.b").hidden=value>82;
+ const percentages=new Intl.NumberFormat(L,{style:"percent"});
+ comparison.setAttribute("aria-valuetext",`${t("ada")} ${percentages.format(value/100)} · ${t("adb")} ${percentages.format((100-value)/100)}`);
+ comparisonButtons.forEach(button=>button.setAttribute("aria-pressed",button.dataset.view===comparison.value));
+}
+comparison.oninput=updateComparison;
+comparisonButtons.forEach(button=>button.onclick=()=>{
+ comparison.value=button.dataset.view;
+ updateComparison();
+});
+function updateComparisonProject(){
+ const bathroom=comparisonProject.value==="bathroom";
+ $("#compare-before").src=bathroom?"img/bano-antes.jpg":"img/antes.jpg";
+ $("#compare-after").src=bathroom?"img/bano-despues.jpg":"img/despues.jpg";
+ $("#compare-description").textContent=t(bathroom?"compareBathroomDescription":"ads");
+ $("#compare-note").hidden=!bathroom;
+ updateComparison();
+}
+comparisonProject.onchange=()=>{
+ comparison.value=50;
+ updateComparisonProject();
+};
 $("#flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#flt button").forEach(x=>x.classList.toggle("on",x==b));filt(b.dataset.f)};
-$("#useq").onclick=()=>{$("#svc").value=t(names[cur]);$("#msg").value=`${t(names[cur])} · ${$("#qv").textContent}${SV[cur].u} · ${$("#price").textContent}${$("#urg").checked?" ("+t("e3")+")":""}`};
-$("#gal").onclick=e=>{const i=e.target.closest("figure img");if(i){$("#lb img").src=i.src;$("#lb").classList.add("on")}};
-$("#lb").onclick=()=>$("#lb").classList.remove("on");
+$("#useq").onclick=()=>{$("#svc").value=cur;$("#msg").value=quoteDetails();$("#form-result").hidden=true};
+function showGalleryPhoto(index){
+ if(index<0||index>=galleryItems.length)return;
+ galleryIndex=index;
+ const figure=galleryItems[index];
+ const caption=figure.querySelector("figcaption").textContent;
+ const photo=gallery.querySelector("img");
+ photo.src=figure.querySelector("img").src;
+ photo.alt=caption;
+ $("#gallery-title").textContent=caption;
+ const numbers=new Intl.NumberFormat(L);
+ $("#gallery-counter").textContent=`${numbers.format(index+1)} / ${numbers.format(galleryItems.length)}`;
+ $("#gallery-prev").disabled=index===0;
+ $("#gallery-next").disabled=index===galleryItems.length-1;
+}
+$("#gal").onclick=e=>{
+ const button=e.target.closest("button");
+ if(!button)return;
+ galleryItems=[...document.querySelectorAll("#gal figure:not(.h)")];
+ showGalleryPhoto(galleryItems.indexOf(button.closest("figure")));
+ gallery.showModal();
+};
+$("#gallery-close").onclick=()=>gallery.close();
+$("#gallery-prev").onclick=()=>showGalleryPhoto(galleryIndex-1);
+$("#gallery-next").onclick=()=>showGalleryPhoto(galleryIndex+1);
+gallery.onkeydown=e=>{
+ if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+ e.preventDefault();
+ const nextKey=L==="ar"?"ArrowLeft":"ArrowRight";
+ showGalleryPhoto(galleryIndex+(e.key===nextKey?1:-1));
+};
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>lang(b.dataset.l));
-$("#form").onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target);if(d.get("website"))return;
- const o=Object.fromEntries(d);o.lang=L;
- if(SHEET_URL){try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(o)})}catch(_){}}
- $("#ok").style.display="block";
- window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`Hola, soy ${o.name} (${o.phone}).\n${o.service}\n${o.message}`)}`,"_blank");e.target.reset()};
+function workRequest(data){
+ const name=data.get("name").trim();
+ const phone=data.get("phone").trim();
+ const location=data.get("location").trim();
+ const service=names[data.get("service")];
+ const timing=data.get("timing");
+ const message=data.get("message").trim();
+ const project=[`${t("workLocation")}: ${location}`];
+ if(timing)project.push(t(timing));
+ if(message)project.push(message);
+ const details=[t("workIntro"),`${t("fn")}: ${name}`,`${t("fp")}: ${phone}`];
+ if(service)details.push(t(service));
+ details.push(...project);
+ return {
+  url:`https://wa.me/${WA}?text=${encodeURIComponent(details.join("\n"))}`,
+  record:{name,phone,service:service?t(service):"",message:project.join("\n"),lang:L}
+ };
+}
+$("#form").oninput=()=>{$("#form-result").hidden=true};
+$("#form").onsubmit=e=>{
+ e.preventDefault();
+ const data=new FormData(e.currentTarget);
+ if(data.get("website"))return;
+ const request=workRequest(data);
+ $("#form-whatsapp").href=request.url;
+ $("#form-result").hidden=false;
+ window.open(request.url,"_blank","noopener");
+ if(SHEET_URL)fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(request.record),keepalive:true}).catch(()=>{});
+};
 const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.12});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 $("#y").textContent=new Date().getFullYear();
-lang(localStorage.getItem("lang")||"es");
+let savedLanguage;
+try{savedLanguage=localStorage.getItem("lang")}catch(_){}
+lang(Object.hasOwn(T,savedLanguage)?savedLanguage:"es");
 </script>
 </body>
 </html>
