@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ERIS Electro Reformas – Electricistas y reformas en España</title>
 <meta name="description" content="Instalaciones eléctricas, boletines, averías urgentes, reformas de baños y cocinas. Presupuesto gratis: 655 295 912.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,10 +21,11 @@ h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}.sub{color:var(--mut);max-w
 .btn.o{background:transparent;color:#fff;border:2px solid #fff}
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
-.logo{font-family:Rajdhani;font-weight:700;font-size:22px;color:var(--ink);text-decoration:none}.logo b{color:var(--acc)}
+.logo{position:relative;display:block;flex:0 0 auto;width:116px;height:60px;overflow:hidden;border-radius:6px}
+.logo img{position:absolute;top:-42px;left:-8px;width:140px;height:140px}
 nav{display:flex;gap:22px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
 .lang button{background:none;border:1px solid var(--line);color:var(--ink);padding:5px 9px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px}.lang button.on{background:var(--acc);color:#0b1b33;border-color:var(--acc)}
-@media(max-width:860px){nav a{display:none}}
+.app-nav{display:none}
 .hero{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;overflow:hidden;background:#0b1b33}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}[dir=rtl] .hero>img{transform:scaleX(-1)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,27,51,.92),rgba(11,27,51,.35))}
@@ -47,6 +48,16 @@ label{font-weight:700;font-size:14px;display:block}input[type=range]{width:100%;
 .res{background:var(--pri);color:var(--bg);text-align:center}.res b{display:block;font-family:Rajdhani;font-size:44px;margin:8px 0}.res small{opacity:.75;display:block;margin-bottom:16px}
 .res .btn{background:var(--acc);color:#0b1b33}
 .chk{display:flex;gap:8px;align-items:center;font-weight:500}.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.estimate-services{min-width:0;padding:0;border:0}
+.estimate-services legend{font-weight:700;padding:0}
+.estimate-quantity input{display:block;min-height:28px}
+#urgency-label{min-height:44px}
+.quote-whatsapp[hidden],#useq[hidden],#estimate-empty[hidden]{display:none}
+.estimate-transferred{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--soft)}
+.estimate-transferred[hidden],#form-service[hidden]{display:none}
+#form-service[hidden]+label{grid-column:1/-1}
+.estimate-transferred p{white-space:pre-line;font-size:14px;margin:0}
+.estimate-remove{justify-self:start;min-height:44px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.gal figure{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;position:relative;cursor:zoom-in;background:var(--soft)}
 .gal img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}.gal figure:hover img{transform:scale(1.05)}
@@ -132,7 +143,63 @@ footer{background:#0b1b33;color:#aab4c6;text-align:center;padding:30px 20px;font
  .hero h1{font-size:clamp(37px,10vw,46px)}
  .hero .btn{padding:11px 16px;font-size:14px}
  .compare-photos .ba{aspect-ratio:4/3}
- .fab a{width:46px;height:46px;font-size:21px}
+}
+@media(max-width:860px),(max-width:1000px) and (max-height:500px) and (pointer:coarse){
+ :root{--app-bar-height:64px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+ html{scroll-padding-top:calc(76px + var(--safe-top));scroll-padding-bottom:calc(var(--app-bar-height) + var(--safe-bottom) + 12px)}
+ body{background:var(--soft);padding-bottom:calc(var(--app-bar-height) + var(--safe-bottom))}
+ .w{padding-inline:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+ header{padding-top:var(--safe-top);background:var(--bg)}
+ header .w{height:64px}
+ header nav>a,.fab{display:none}
+ .lang{display:flex;gap:4px}
+ .lang button{min-width:44px;min-height:44px;padding:0;border-color:transparent;border-radius:12px}
+ .app-nav{position:fixed;inset:auto 0 0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:4px max(8px,env(safe-area-inset-right,0px)) calc(7px + var(--safe-bottom)) max(8px,env(safe-area-inset-left,0px));min-height:calc(var(--app-bar-height) + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(11,27,51,.1)}
+ .app-nav a{display:grid;align-content:center;justify-items:center;gap:3px;min-height:52px;border-radius:12px;color:var(--ink);font-size:clamp(10px,2.9vw,12px);line-height:1.2;text-align:center;overflow-wrap:anywhere;font-weight:700;-webkit-tap-highlight-color:transparent}
+ .app-nav a:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
+ .app-nav i{display:grid;place-items:center;width:44px;height:27px;border-radius:999px}
+ .app-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .app-nav a[aria-current] i{background:var(--acc);color:#0b1b33}
+ .hero{min-height:0;margin:12px max(12px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)) 0;border-radius:24px}
+ .hero>img{inset-inline-start:0;width:100%;object-position:72% center}
+ .hero:after{background:linear-gradient(90deg,rgba(11,27,51,.92),rgba(11,27,51,.54)),linear-gradient(0deg,#0b1b33,transparent 72%)}
+ .hero>.w{padding:clamp(26px,7vw,54px) clamp(16px,5vw,40px)}
+ .hero .tag{font-size:11px;letter-spacing:0;margin-bottom:14px}
+ .hero h1{font-size:clamp(34px,9.2vw,60px);margin-bottom:14px}
+ .hero p{font-size:15px;margin-bottom:20px}
+ .hero .b{gap:8px}
+ .hero .btn,.hero .explore{min-height:44px}
+ .hero .explore{margin-top:10px}
+ .hero .explore span[aria-hidden]{width:30px;height:30px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+ .stats div{padding:10px 6px;border-radius:15px;box-shadow:none;line-height:1.3}
+ .stats b{font-size:28px}
+ .stats span{font-size:12px}
+ section,.compare{padding-block:28px}
+ .sub{margin-bottom:18px}
+ .compare-panel,.box{padding:16px;border-radius:20px}
+ .compare-panel{grid-template-columns:minmax(0,1fr);gap:16px}
+ .compare-panel h2{font-size:34px}
+ .compare-panel .sub{margin-bottom:16px}
+ .compare-project select,.chips button{min-height:44px}
+ .compare-panel .chips{gap:6px}
+ .compare-panel .chips button{padding-inline:10px}
+ #servicios .grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ #servicios .card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:12px;border-radius:16px}
+ #servicios .card i{grid-row:span 2;width:44px;height:44px;margin:0;border-radius:12px}
+ #servicios .card i svg{width:23px;height:23px}
+ #servicios .card h3{font-size:21px;margin:0}
+ #servicios .card p{font-size:14px}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .gal figure{aspect-ratio:1;border-radius:14px}
+ .gal figcaption{padding:30px 8px 8px;font-size:12px;line-height:1.25}
+ .steps{gap:26px}
+ .contact-actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+ .contact-actions p{margin:0}
+ .contact-actions a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding-inline:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:14px;font-weight:700}
+ .f .form-row{grid-template-columns:minmax(0,1fr)}
+ .f input,.f select,.f textarea{font-size:16px}
+ .rv{opacity:1;transform:none;transition:none}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -143,10 +210,17 @@ footer{background:#0b1b33;color:#aab4c6;text-align:center;padding:30px 20px;font
 </head>
 <body>
 <header><div class="w">
-<a class="logo" href="#top">⚡ ERIS <b>ELECTRO</b> REFORMAS</a>
+<a class="logo" href="#top"><img src="img/eris-logo.png" width="140" height="140" alt="ERIS Electro Reformas"></a>
 <nav><a href="#servicios" data-t="n1"></a><a href="#presupuesto" data-t="n2"></a><a href="#proyectos" data-t="n3"></a><a href="#faq" data-t="n4"></a><a href="#contacto" data-t="n5"></a>
-<span class="lang"><button data-l="es">ES</button> <button data-l="en">EN</button> <button data-l="ar">AR</button></span></nav>
+<span class="lang"><button data-l="es" lang="es" aria-label="Español">ES</button> <button data-l="en" lang="en" aria-label="English">EN</button> <button data-l="ar" lang="ar" aria-label="العربية">AR</button></span></nav>
 </div></header>
+<nav class="app-nav" data-label="navigation">
+<a href="#top" aria-current="location"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></i><span data-t="home">Inicio</span></a>
+<a href="#servicios"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 9-12h-7z"/></svg></i><span data-t="n1">Servicios</span></a>
+<a href="#presupuesto"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.01M8 16h1m3 0h1m3 0h.01"/></svg></i><span data-t="n2">Presupuesto</span></a>
+<a href="#proyectos"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m21 16-5-5-8 9"/></svg></i><span data-t="n3">Proyectos</span></a>
+<a href="#contacto"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11.5h.01m4 0h.01m4 0h.01"/></svg></i><span data-t="n5">Contacto</span></a>
+</nav>
 
 <div class="hero" id="top"><img src="img/hero.jpg" alt="" fetchpriority="high">
 <div class="w"><span class="tag" data-t="tag"></span><h1><span data-t="heroFirst"></span> <strong data-t="heroSecond"></strong></h1><p data-t="hp"></p>
@@ -182,11 +256,11 @@ footer{background:#0b1b33;color:#aab4c6;text-align:center;padding:30px 20px;font
 
 <section id="presupuesto" class="alt"><div class="w"><h2 data-t="et"></h2><p class="sub" data-t="es"></p>
 <div class="est rv"><div class="box">
-<label data-t="e1"></label><div class="chips" id="types"></div>
-<label><span data-t="e2"></span>: <b id="qv"></b> <span id="qu"></span></label><input type="range" id="qty">
-<label class="chk"><input type="checkbox" id="urg"> <span data-t="e3"></span></label></div>
-<div class="box res"><small data-t="e4"></small><b id="price" aria-live="polite">—</b><small data-t="e5"></small><a href="#contacto" class="btn" id="useq" data-t="e6"></a>
-<a id="quote-whatsapp" class="quote-whatsapp" href="https://wa.me/34655295912" target="_blank" rel="noopener" data-t="quoteWhatsapp"></a></div></div></div></section>
+<fieldset class="estimate-services"><legend data-t="e1"></legend>
+<div class="chips" id="types"></div><div id="estimate-quantities"></div></fieldset>
+<label class="chk" id="urgency-label"><input type="checkbox" id="urg"> <span data-t="e3"></span></label></div>
+<div class="box res"><small data-t="e4"></small><b id="price" aria-live="polite">—</b><small id="estimate-empty" data-t="estimateEmpty"></small><small data-t="e5"></small><a href="#contacto" class="btn" id="useq" data-t="e6" hidden></a>
+<a id="quote-whatsapp" class="quote-whatsapp" href="https://wa.me/34655295912" target="_blank" rel="noopener" data-t="quoteWhatsapp" hidden></a></div></div></div></section>
 
 <section id="proyectos"><div class="w"><h2 data-t="pt"></h2><p class="sub" data-t="ps"></p>
 <div class="vid rv"><video controls muted playsinline preload="metadata" poster="img/poster.jpg"><source src="eris.mp4" type="video/mp4"></video></div>
@@ -207,15 +281,18 @@ footer{background:#0b1b33;color:#aab4c6;text-align:center;padding:30px 20px;font
 
 <section id="contacto" class="alt"><div class="w"><div class="ct">
 <div><h2 data-t="ct"></h2><p class="sub" data-t="cs"></p>
-<p>📞 <a href="tel:+34655295912">655 295 912</a></p><p>✉️ <a href="mailto:lahbiberis@gmail.com">lahbiberis@gmail.com</a></p>
-<p>💬 <a href="https://wa.me/34655295912" target="_blank">WhatsApp</a></p></div>
+<div class="contact-actions">
+<p><a href="tel:+34655295912"><span aria-hidden="true">📞</span> <bdi>655 295 912</bdi></a></p>
+<p><a href="https://wa.me/34655295912" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> WhatsApp</a></p>
+<p><a href="https://www.tiktok.com/@electroreformas" target="_blank" rel="noopener"><span aria-hidden="true">♪</span> TikTok</a></p>
+</div><p>✉️ <a href="mailto:lahbiberis@gmail.com">lahbiberis@gmail.com</a></p></div>
 <form class="box f" id="form">
 <div class="form-row">
 <label><span data-t="fn"></span><input name="name" autocomplete="name" maxlength="100" required></label>
 <label><span data-t="fp"></span><input name="phone" type="tel" autocomplete="tel" maxlength="32" required></label>
 </div>
 <div class="form-row">
-<label><span data-t="e1"></span><select name="service" id="svc"></select></label>
+<label id="form-service"><span data-t="e1"></span><select name="service" id="svc"></select></label>
 <label><span data-t="workLocation"></span><input name="location" autocomplete="address-level2" maxlength="100" required></label>
 </div>
 <label><span data-t="workTime"></span><select name="timing">
@@ -224,6 +301,7 @@ footer{background:#0b1b33;color:#aab4c6;text-align:center;padding:30px 20px;font
 <option value="workTimeMonth" data-t="workTimeMonth"></option>
 <option value="workTimeFlexible" data-t="workTimeFlexible"></option>
 </select></label>
+<div class="estimate-transferred" id="form-estimate" hidden><strong data-t="estimateAttached"></strong><p id="form-estimate-details"></p><button class="estimate-remove" id="form-estimate-remove" type="button" data-t="estimateRemove"></button></div>
 <label><span data-t="fm"></span><textarea name="message" id="msg" maxlength="800" aria-describedby="form-help"></textarea></label>
 <p class="form-help" id="form-help" data-t="workPhotos"></p>
 <input name="website" tabindex="-1" autocomplete="off" style="display:none">
@@ -231,7 +309,7 @@ footer{background:#0b1b33;color:#aab4c6;text-align:center;padding:30px 20px;font
 <div class="form-result" id="form-result" hidden><span role="status" data-t="workReady"></span> <a id="form-whatsapp" href="https://wa.me/34655295912" target="_blank" rel="noopener" data-t="workOpen"></a></div>
 </form></div></div></section>
 
-<footer>© <span id="y"></span> ERIS ELECTRO REFORMAS · <span data-t="ft"></span> <a href="https://ai.free365.space" target="_blank">Création digitale</a></footer>
+<footer>© <span id="y"></span> ERIS ELECTRO REFORMAS · <span data-t="ft"></span> <a href="https://zhrcom.com" target="_blank">zhrcom.com</a></footer>
 <div class="fab"><a class="wa" href="https://wa.me/34655295912" target="_blank">💬</a><a class="ph" href="tel:+34655295912">📞</a></div>
 <dialog id="lb" aria-labelledby="gallery-title">
 <div class="gallery-toolbar"><h2 id="gallery-title"></h2><button class="gallery-button" type="button" id="gallery-close" data-label="close" autofocus>×</button></div>
@@ -260,6 +338,16 @@ const extraText={
  ar:{heroFirst:"كهرباء آمنة.",heroSecond:"تجديدات متقنة.",explore:"شاهد الفرق قبل وبعد",compare:"مقارنة",openPhoto:"تكبير الصورة",close:"إغلاق المعرض",previous:"الصورة السابقة",next:"الصورة التالية",quoteWhatsapp:"استفسر عبر واتساب ↗",quoteIntro:"مرحباً، أود تأكيد هذا السعر التقديري:"}
 };
 const names={inst:"a1",bol:"a3",ave:"a2",ban:"a4",coc:"a5",led:"a6"};
+const navigationText={
+ es:{home:"Inicio",navigation:"Navegación principal"},
+ en:{home:"Home",navigation:"Main navigation"},
+ ar:{home:"الرئيسية",navigation:"التنقل الرئيسي"}
+};
+const estimateText={
+ es:{estimateEmpty:"Elige uno o varios servicios.",estimateTotal:"Total estimado",estimateAttached:"Presupuesto adjunto",estimateRemove:"Quitar presupuesto",estimateBaths:"baño(s)",estimatePoints:"puntos"},
+ en:{estimateEmpty:"Choose one or more services.",estimateTotal:"Estimated total",estimateAttached:"Estimate attached",estimateRemove:"Remove estimate",estimateBaths:"bathroom(s)",estimatePoints:"points"},
+ ar:{estimateEmpty:"اختر خدمة واحدة أو أكثر.",estimateTotal:"الإجمالي التقديري",estimateAttached:"عرض السعر المرفق",estimateRemove:"إزالة عرض السعر",estimateBaths:"حمام",estimatePoints:"نقاط"}
+};
 const compareText={
  es:{compareProject:"Proyecto",compareElectrical:"Cuadro eléctrico",compareBathroom:"Baño",compareBathroomDescription:"Desliza para ver cómo cambian la ducha, el suelo y el lavabo.",compareNote:"Ejemplo ilustrativo con imágenes generadas por IA."},
  en:{compareProject:"Project",compareElectrical:"Electrical panel",compareBathroom:"Bathroom",compareBathroomDescription:"Slide to see the changes to the shower, floor and vanity.",compareNote:"Illustrative example with AI-generated images."},
@@ -271,8 +359,9 @@ const workText={
  ar:{workLocation:"المدينة أو الرمز البريدي",workTime:"متى تريد بدء العمل؟",workTimeNone:"اختر موعداً تقريبياً (اختياري)",workTimeSoon:"في أقرب وقت ممكن",workTimeMonth:"خلال الشهر المقبل",workTimeFlexible:"الموعد مرن",workPhotos:"يمكنك إرفاق صور المكان عند فتح واتساب.",workContinue:"المتابعة عبر واتساب",workIntro:"مرحباً، أود طلب عرض سعر.",workReady:"راجع طلبك وأرسله عبر واتساب.",workOpen:"فتح واتساب"}
 };
 const G=[["p1","e","g1"],["p6","e","g2"],["p2","r","g3"],["p7","r","g4"],["p3","x","g5"],["p5","x","g6"],["p4","x","g7"],["urg","e","g8"],["bano","r","g9"],["terraza","x","g10"],["bol","e","g11"]];
-let L="es",cur="inst";
-const $=s=>document.querySelector(s),t=k=>workText[L][k]||compareText[L][k]||extraText[L][k]||T[L][k]||k;
+let L="es",attachedEstimate=null;
+const estimateItems=Object.fromEntries(Object.entries(SV).map(([key,service])=>[key,{selected:false,quantity:service.min}]));
+const $=s=>document.querySelector(s),t=k=>workText[L][k]||compareText[L][k]||extraText[L][k]||navigationText[L][k]||estimateText[L][k]||T[L][k]||k;
 const comparison=$("#ba");
 const comparisonButtons=[...document.querySelectorAll("#compare-views button")];
 const comparisonProject=$("#compare-project");
@@ -283,31 +372,108 @@ function lang(l){L=l;document.documentElement.lang=l;document.documentElement.di
  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
  $("#form-result").hidden=true;
  document.querySelectorAll("[data-label]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.label)));
- document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l==l));
- $("#types").innerHTML=Object.keys(SV).map(k=>`<button data-k="${k}" class="${k==cur?"on":""}">${SV[k].ic} ${t(names[k])}</button>`).join("");
+ document.querySelectorAll(".lang button").forEach(b=>{
+  const selected=b.dataset.l===l;
+  b.classList.toggle("on",selected);
+  b.setAttribute("aria-pressed",String(selected));
+ });
+ renderEstimateServices();
  const service=$("#svc");
  const selectedService=service.value;
  service.innerHTML=`<option value="">${t("pick")}</option>`+Object.keys(SV).map(k=>`<option value="${k}">${t(names[k])}</option>`).join("");
  service.value=selectedService;
  $("#gal").innerHTML=G.map(([photo,category,title])=>`<figure data-c="${category}"><button type="button" aria-label="${t("openPhoto")}: ${t(title)}"><img src="img/${photo}.jpg" loading="lazy" alt=""></button><figcaption>${t(title)}</figcaption></figure>`).join("");
- filt($("#flt .on").dataset.f);calc();updateComparisonProject();
+ filt($("#flt .on").dataset.f);calc();renderAttachedEstimate();updateComparisonProject();
  try{localStorage.setItem("lang",l)}catch(_){}
 }
-function calc(){const s=SV[cur],q=$("#qty");q.min=s.min;q.max=s.max;q.step=s.step;q.disabled=s.min==s.max;
- if(+q.value<s.min||+q.value>s.max)q.value=s.min;
- $("#qv").textContent=q.value;$("#qu").textContent=s.u;
- let p=s.base+(s.perUnit?s.perUnit*(q.value-1):s.unit*q.value);if($("#urg").checked)p*=1.25;
- const f=n=>Math.round(n/10)*10;$("#price").textContent=`${f(p*.9)} – ${f(p*1.15)} €`;
- $("#quote-whatsapp").href=`https://wa.me/${WA}?text=${encodeURIComponent(t("quoteIntro")+"\n"+quoteDetails())}`;
+function estimateUnit(key){
+ return key==="ban"?t("estimateBaths"):key==="led"?t("estimatePoints"):SV[key].u;
 }
-function quoteDetails(){
- const quantity=$("#qty").disabled?"":` · ${$("#qty").value} ${SV[cur].u}`;
- const urgency=$("#urg").checked?` (${t("e3")})`:"";
- return `${t(names[cur])}${quantity} · ${$("#price").textContent}${urgency}`;
+function renderEstimateServices(){
+ const services=Object.entries(SV);
+ $("#types").innerHTML=services.map(([key,service])=>{
+  const {selected}=estimateItems[key];
+  return `<button type="button" data-service="${key}" aria-pressed="${selected}"${selected?' class="on"':""}><span aria-hidden="true">${service.ic}</span> ${t(names[key])}</button>`;
+ }).join("");
+ $("#estimate-quantities").innerHTML=services.filter(([,service])=>service.min!==service.max).map(([key,service])=>{
+  const {selected,quantity}=estimateItems[key];
+  return `
+   <div class="estimate-quantity"${selected?"":" hidden"}>
+    <label for="qty-${key}"><span id="qty-label-${key}">${t(names[key])}</span> · <span data-estimate-quantity>${quantity} ${estimateUnit(key)}</span></label>
+    <input type="range" id="qty-${key}" data-quantity="${key}" min="${service.min}" max="${service.max}" step="${service.step}" value="${quantity}" aria-labelledby="qty-label-${key}" aria-valuetext="${quantity} ${estimateUnit(key)}">
+   </div>`;
+ }).join("");
+}
+function getEstimate(){
+ const urgent=$("#urg").checked;
+ const lines=[];
+ let low=0,high=0;
+ for(const [key,{selected,quantity}] of Object.entries(estimateItems)){
+  if(!selected)continue;
+  const service=SV[key];
+  const amount=(service.base+(service.perUnit?service.perUnit*(quantity-1):service.unit*quantity))*(urgent?1.25:1);
+  const line={key,quantity,low:Math.round(amount*90/1000)*10,high:Math.round(amount*115/1000)*10};
+  lines.push(line);
+  low+=line.low;
+  high+=line.high;
+ }
+ return {lines,low,high,urgent};
+}
+function estimateName({key,quantity}){
+ const unit=estimateUnit(key);
+ return `${t(names[key])}${unit?` · ${quantity} ${unit}`:""}`;
+}
+function estimateRange({low,high}){
+ const number=new Intl.NumberFormat(L);
+ return `${number.format(low)} – ${number.format(high)} €`;
+}
+function quoteDetails(estimate){
+ const details=estimate.lines.map(line=>`${estimateName(line)} · ${estimateRange(line)}`);
+ if(estimate.urgent)details.push(t("e3"));
+ details.push(`${t("estimateTotal")}: ${estimateRange(estimate)}`);
+ return details.join("\n");
+}
+function calc(){
+ const estimate=getEstimate();
+ const empty=estimate.lines.length===0;
+ const whatsapp=$("#quote-whatsapp");
+ $("#price").textContent=empty?"—":estimateRange(estimate);
+ $("#estimate-empty").hidden=!empty;
+ $("#useq").hidden=empty;
+ whatsapp.hidden=empty;
+ if(!empty)whatsapp.href=`https://wa.me/${WA}?text=${encodeURIComponent(t("quoteIntro")+"\n"+quoteDetails(estimate))}`;
+ else whatsapp.removeAttribute("href");
+}
+function renderAttachedEstimate(){
+ const attached=attachedEstimate!==null;
+ $("#form-service").hidden=attached;
+ $("#svc").disabled=attached;
+ $("#form-estimate").hidden=!attached;
+ $("#form-estimate-details").textContent=attached?quoteDetails(attachedEstimate):"";
 }
 function filt(f){document.querySelectorAll("#gal figure").forEach(e=>e.classList.toggle("h",f!="all"&&e.dataset.c!=f))}
-$("#types").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;document.querySelectorAll("#types button").forEach(x=>x.classList.toggle("on",x==b));calc()};
-$("#qty").oninput=calc;$("#urg").onchange=calc;
+$("#types").onclick=({target})=>{
+ const button=target.closest("button[data-service]");
+ if(!button)return;
+ const key=button.dataset.service;
+ const selected=!estimateItems[key].selected;
+ estimateItems[key].selected=selected;
+ button.classList.toggle("on",selected);
+ button.setAttribute("aria-pressed",String(selected));
+ const quantity=$("#qty-"+key);
+ if(quantity)quantity.parentElement.hidden=!selected;
+ calc();
+};
+$("#estimate-quantities").oninput=({target})=>{
+ const key=target.dataset.quantity;
+ if(!key)return;
+ estimateItems[key].quantity=target.valueAsNumber;
+ const value=`${target.value} ${estimateUnit(key)}`;
+ target.parentElement.querySelector("[data-estimate-quantity]").textContent=value;
+ target.setAttribute("aria-valuetext",value);
+ calc();
+};
+$("#urg").onchange=calc;
 function updateComparison(){
  const value=comparison.valueAsNumber;
  const frame=comparison.parentElement;
@@ -338,7 +504,17 @@ comparisonProject.onchange=()=>{
  updateComparisonProject();
 };
 $("#flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#flt button").forEach(x=>x.classList.toggle("on",x==b));filt(b.dataset.f)};
-$("#useq").onclick=()=>{$("#svc").value=cur;$("#msg").value=quoteDetails();$("#form-result").hidden=true};
+$("#useq").onclick=()=>{
+ attachedEstimate=getEstimate();
+ renderAttachedEstimate();
+ $("#form-result").hidden=true;
+};
+$("#form-estimate-remove").onclick=()=>{
+ attachedEstimate=null;
+ renderAttachedEstimate();
+ $("#form-result").hidden=true;
+ $("#svc").focus();
+};
 function showGalleryPhoto(index){
  if(index<0||index>=galleryItems.length)return;
  galleryIndex=index;
@@ -379,13 +555,14 @@ function workRequest(data){
  const message=data.get("message").trim();
  const project=[`${t("workLocation")}: ${location}`];
  if(timing)project.push(t(timing));
+ if(attachedEstimate)project.push(quoteDetails(attachedEstimate));
  if(message)project.push(message);
  const details=[t("workIntro"),`${t("fn")}: ${name}`,`${t("fp")}: ${phone}`];
  if(service)details.push(t(service));
  details.push(...project);
  return {
   url:`https://wa.me/${WA}?text=${encodeURIComponent(details.join("\n"))}`,
-  record:{name,phone,service:service?t(service):"",message:project.join("\n"),lang:L}
+  record:{name,phone,service:attachedEstimate?attachedEstimate.lines.map(({key})=>t(names[key])).join(", "):service?t(service):"",message:project.join("\n"),lang:L}
  };
 }
 $("#form").oninput=()=>{$("#form-result").hidden=true};
@@ -405,6 +582,28 @@ $("#y").textContent=new Date().getFullYear();
 let savedLanguage;
 try{savedLanguage=localStorage.getItem("lang")}catch(_){}
 lang(Object.hasOwn(T,savedLanguage)?savedLanguage:"es");
+
+const appLayout=matchMedia("(max-width:860px),(max-width:1000px) and (max-height:500px) and (pointer:coarse)");
+const appHeader=$("header");
+const appTabs=[...document.querySelectorAll(".app-nav a")].map(link=>({link,section:$(link.hash)}));
+let currentAppTab=appTabs[0].link;
+function updateAppNavigation(){
+ if(!appLayout.matches)return;
+ const readingLine=appHeader.getBoundingClientRect().bottom+16;
+ let active=appTabs[0].link;
+ for(const {link,section} of appTabs){
+  if(section.getBoundingClientRect().top>readingLine)break;
+  active=link;
+ }
+ if(active===currentAppTab)return;
+ currentAppTab.removeAttribute("aria-current");
+ active.setAttribute("aria-current","location");
+ currentAppTab=active;
+}
+window.addEventListener("scroll",updateAppNavigation,{passive:true});
+window.addEventListener("resize",updateAppNavigation);
+window.addEventListener("pageshow",updateAppNavigation);
+updateAppNavigation();
 </script>
 </body>
 </html>
